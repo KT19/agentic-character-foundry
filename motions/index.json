@@ -1,0 +1,170 @@
+{
+  "attack_staff_swing_right": {
+    "generator": "swing_attack",
+    "base": null,
+    "description": "Compact forward-arc right-hand (-X) staff cast/swing with crisp 6-frame strike, damped hold, and neck/head tracking.",
+    "tags": [
+      "combat",
+      "attack",
+      "staff",
+      "right_hand"
+    ],
+    "params": {
+      "frames": 48,
+      "windup_frame": 14,
+      "strike_frame": 20,
+      "follow_frame": 33,
+      "side": "R",
+      "ready_wrist_offset": [0.278837014, -0.594277952, -0.546611907],
+      "windup_wrist_offset": [0.319283346, -0.634724284, -0.041032761],
+      "strike_wrist_offset": [-0.085179971, -0.89762544, -0.748843566],
+      "follow_wrist_offset": [-0.125626303, -0.877402274, -0.789289898],
+      "ready_shaft": [-0.05, -0.22, 0.97],
+      "windup_shaft": [-0.16, 0.16, 0.97],
+      "strike_shaft": [0.62, -0.76, -0.18],
+      "follow_shaft": [0.65, -0.73, -0.22],
+      "elbow_pole": [-0.65, -0.28, -0.85],
+      "min_elbow_bend_deg": 26.0,
+      "soft_reach_m": 0.035,
+      "forearm_twist_share": 0.6,
+      "max_wrist_bend_deg": 24.0,
+      "pelvis_windup_yaw_deg": -6.0,
+      "pelvis_strike_yaw_deg": 14.0,
+      "chest_windup_yaw_deg": -8.0,
+      "chest_strike_yaw_deg": 16.0,
+      "chest_windup_pitch_deg": -3.0,
+      "chest_strike_pitch_deg": 6.0,
+      "neck_windup_pitch_deg": -1.5,
+      "neck_strike_pitch_deg": 5.0,
+      "head_windup_pitch_deg": -2.0,
+      "head_strike_pitch_deg": 7.0,
+      "step_forward_m": 0.35
+    }
+  },
+  "idle_breathe_5s": {
+    "generator": "breathe",
+    "base": null,
+    "description": "5-second (120 frames at 24fps) calm standing breathing cycle with subtle shoulder rise, head micro-sway, and two natural blinks.",
+    "tags": [
+      "idle",
+      "breathe",
+      "blink",
+      "5s",
+      "portrait_qa"
+    ],
+    "params": {
+      "frames": 120,
+      "breath_cycle_frames": 60,
+      "transition_frames": 16,
+      "chest_pitch_deg": 1.8,
+      "shoulder_lift_deg": 1.2,
+      "head_pitch_deg": 1.1,
+      "head_yaw_deg": 1.6,
+      "sway_m": 0.004,
+      "blink_frames": [26, 86],
+      "blink_duration": 6
+    }
+  },
+  "jump_hop_standard": {
+    "generator": "jump",
+    "base": null,
+    "description": "Two-foot vertical hop with 5-frame lead-in hold for cloth takeoff/landing QA.",
+    "tags": [
+      "locomotion",
+      "jump",
+      "cloth_qa"
+    ],
+    "params": {
+      "frames": 32,
+      "hold_frames": 5,
+      "takeoff_frame": 9,
+      "landing_frame": 23,
+      "height_m": 0.2,
+      "arm_spread_deg": 0.0,
+      "extra_landing_clearance_deg": 6.0
+    }
+  },
+  "run_light_5s": {
+    "generator": "gait",
+    "base": null,
+    "description": "5-second (120 frames at 24fps) light athletic run cycle with forward lean and arm pump.",
+    "tags": [
+      "locomotion",
+      "run",
+      "5s"
+    ],
+    "params": {
+      "frames": 120,
+      "cycle_frames": 18,
+      "speed": 0.076,
+      "sway_m": 0.015,
+      "hip_swing_deg": 27.0,
+      "knee_lift_deg": 43.0,
+      "lower_spine_pitch_deg": 8.0,
+      "chest_pitch_deg": 8.0,
+      "head_pitch_deg": -6.0,
+      "arm_lift_deg": 4.0,
+      "arm_ramp_deg": 2.5,
+      "arm_swing_deg": 24.0,
+      "elbow_flex_deg": 50.0,
+      "finger_curl": 0.11,
+      "bounce_m": 0.045
+    }
+  },
+  "spin_pirouette_2turn": {
+    "generator": "spin",
+    "base": null,
+    "description": "2-turn in-place pirouette around left (+X) pivot foot with synchronized C2 arm descent and 32-frame cloth-settle tail.",
+    "tags": [
+      "spin",
+      "pirouette",
+      "cloth_qa"
+    ],
+    "params": {
+      "frames": 104,
+      "pushoff_frame": 12,
+      "stop_frame": 72,
+      "turns": 2.0,
+      "pivot_side": "L",
+      "arm_raise_deg": 18.0,
+      "arm_forward_deg": 24.0,
+      "elbow_bend_deg": 46.0,
+      "finish_arm_open_deg": 14.0,
+      "prep_drop_m": 0.02,
+      "turn_drop_m": 0.008,
+      "weight_transfer": 0.65,
+      "free_foot_lift_m": 0.08,
+      "free_foot_tuck_m": 0.055
+    }
+  },
+  "walk_graceful_5s": {
+    "generator": "gait",
+    "base": null,
+    "description": "5-second (120 frames at 24fps) graceful dress-friendly walk cycle with gentle hip sway.",
+    "tags": [
+      "locomotion",
+      "walk",
+      "5s",
+      "dress"
+    ],
+    "params": {
+      "frames": 120,
+      "cycle_frames": 30,
+      "speed": 0.04,
+      "sway_m": 0.01,
+      "hip_swing_deg": 20.0,
+      "knee_lift_deg": 32.0,
+      "lower_spine_pitch_deg": 0.5,
+      "chest_pitch_deg": 3.5,
+      "head_pitch_deg": -1.5,
+      "arm_lift_deg": 0.0,
+      "arm_ramp_deg": 0.0,
+      "arm_swing_deg": 9.5,
+      "elbow_flex_deg": 8.5,
+      "finger_curl": 0.03,
+      "bounce_m": 0.0,
+      "pelvis_yaw_deg": 2.6,
+      "chest_yaw_deg": -2.6
+    }
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "profile": {
+    "preset": "selene_mage",
+    "body_parameters": {
+      "height_m": 1.62,
+      "head_scale": 0.0,
+      "neck_length": 0.1,
+      "neck_thickness": -0.35,
+      "leg_length_ratio": 0.24,
+      "arm_length_ratio": 0.0,
+      "shoulder_width": -0.24,
+      "chest_width": -0.18,
+      "chest_depth": -0.1,
+      "bust_size": 0.24,
+      "waist_width": -0.32,
+      "waist_depth": -0.16,
+      "hip_width": -0.02,
+      "hip_depth": 0.03,
+      "arm_thickness": -0.22,
+      "thigh_thickness": -0.08,
+      "calf_thickness": -0.16,
+      "hand_scale": -0.06,
+      "foot_scale": -0.1,
+      "muscle_tone": 0.0
+    },
+    "face_parameters": {
+      "head_width_scale": 0.96,
+      "head_height_scale": 1.0,
+      "jaw_width_scale": 0.86,
+      "chin_length_scale": 0.86,
+      "jaw_recess": 1.0,
+      "jaw_throat_rise_deg": 8.0,
+      "chin_sharpness": 0.48,
+      "cheek_fullness": 0.26,
+      "nose_projection_mm": 9.4,
+      "nose_height_offset_mm": -1.2,
+      "nose_bridge_smoothness": 0.65,
+      "eye_width_scale": 1.08,
+      "eye_height_scale": 0.98,
+      "eye_spacing_scale": 1.06,
+      "eye_height_offset_mm": -2.4,
+      "eye_outer_lift": 0.24,
+      "iris_scale": 1.06,
+      "lash_thickness": 1.22,
+      "mouth_width_scale": 1.06,
+      "mouth_smile": 0.24,
+      "brow_height_mm": 0.0,
+      "brow_thickness": 0.58,
+      "skin_base_hex": "#FBD1BF",
+      "skin_shadow_hex": "#DF998B",
+      "cheek_blush_hex": "#F5949E",
+      "cheek_blush_strength": 0.30,
+      "iris_top_hex": "#263950",
+      "iris_bottom_hex": "#62C6C8",
+      "lash_hex": "#251628",
+      "brow_hex": "#826787",
+      "lip_hex": "#E28B94",
+      "normal_transfer_strength": 0.66,
+      "sdf_shadow_strength": 0.25,
+      "sdf_shadow_softness": 0.055,
+      "bangs_shadow_strength": 0.16,
+      "face_outline_mm": 0.0
+    },
+    "skirt_hem_z": 0.38,
+    "arm_offset_cm": 2.2,
+    "layer_overrides": {}
+  },
+  "studio_name": "Selene",
+  "components": {
+    "waist_charm": {
+      "label": "Waist Charm",
+      "review_view": "waist_detail",
+      "parameters": {
+        "drop_mm": {
+          "label": "Charm Drop",
+          "unit": "mm",
+          "minimum": 25,
+          "maximum": 90,
+          "step": 1,
+          "value": 52
+        },
+        "size_pct": {
+          "label": "Ring Size",
+          "unit": "%",
+          "minimum": 70,
+          "maximum": 140,
+          "step": 1,
+          "value": 100
+        },
+        "angle_deg": {
+          "label": "Belt Position",
+          "unit": "°",
+          "minimum": 15,
+          "maximum": 55,
+          "step": 1,
+          "value": 33
+        }
+      },
+      "section": "Accessories"
+    },
+    "sleeve_lace": {
+      "label": "Sleeve Lace",
+      "review_view": "lace_detail",
+      "parameters": {
+        "mid_flare_mm": {
+          "label": "Midsection Flare",
+          "unit": "mm",
+          "minimum": 0.5,
+          "maximum": 8.0,
+          "step": 0.1,
+          "value": 2.3
+        },
+        "length_mm": {
+          "label": "Lace Length",
+          "unit": "mm",
+          "minimum": 4,
+          "maximum": 18,
+          "step": 0.5,
+          "value": 8
+        }
+      },
+      "section": "Outfit"
+    },
+    "jump": {
+      "label": "Jump",
+      "review_view": "jump",
+      "parameters": {
+        "height_cm": {
+          "label": "Jump Height",
+          "unit": "cm",
+          "minimum": 8,
+          "maximum": 40,
+          "step": 0.5,
+          "value": 20.0
+        },
+        "arm_spread_deg": {
+          "label": "Airborne Arm Spread",
+          "unit": "°",
+          "minimum": -6,
+          "maximum": 18,
+          "step": 0.5,
+          "value": 0
+        },
+        "arm_clearance_deg": {
+          "label": "Skirt Clearance",
+          "unit": "°",
+          "minimum": 0,
+          "maximum": 15,
+          "step": 0.5,
+          "value": 3
+        }
+      },
+      "section": "Motion"
+    },
+    "idle": {
+      "label": "Idle",
+      "section": "Motion",
+      "review_view": "idle",
+      "parameters": {
+        "arm_lift_deg": {
+          "label": "Resting Arm Lift",
+          "unit": "°",
+          "minimum": -6,
+          "maximum": 12,
+          "step": 0.5,
+          "value": 0
+        }
+      }
+    },
+    "walk": {
+      "label": "Walk",
+      "section": "Motion",
+      "review_view": "walk",
+      "parameters": {
+        "cycle_frames": {
+          "label": "Stride Cycle",
+          "unit": "frames",
+          "minimum": 22,
+          "maximum": 42,
+          "step": 1,
+          "value": 30
+        },
+        "speed_pct": {
+          "label": "Travel Speed",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 1,
+          "value": 100
+        },
+        "arm_swing_deg": {
+          "label": "Arm Swing",
+          "unit": "°",
+          "minimum": 4,
+          "maximum": 24,
+          "step": 0.5,
+          "value": 9.5
+        },
+        "arm_clearance_deg": {
+          "label": "Skirt Clearance",
+          "unit": "°",
+          "minimum": 0,
+          "maximum": 15,
+          "step": 0.5,
+          "value": 3
+        }
+      }
+    },
+    "run": {
+      "label": "Run",
+      "section": "Motion",
+      "review_view": "run",
+      "parameters": {
+        "cycle_frames": {
+          "label": "Stride Cycle",
+          "unit": "frames",
+          "minimum": 14,
+          "maximum": 26,
+          "step": 1,
+          "value": 18
+        },
+        "speed_pct": {
+          "label": "Travel Speed",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 1,
+          "value": 100
+        },
+        "lean_deg": {
+          "label": "Chest Lean",
+          "unit": "°",
+          "minimum": 0,
+          "maximum": 18,
+          "step": 0.5,
+          "value": 8
+        },
+        "arm_swing_deg": {
+          "label": "Arm Swing",
+          "unit": "°",
+          "minimum": 12,
+          "maximum": 40,
+          "step": 0.5,
+          "value": 24
+        }
+      }
+    },
+    "attack": {
+      "label": "Attack",
+      "section": "Motion",
+      "review_view": "attack",
+      "parameters": {
+        "step_cm": {
+          "label": "Leading Step",
+          "unit": "cm",
+          "minimum": 20,
+          "maximum": 50,
+          "step": 1,
+          "value": 35
+        },
+        "wrist_height_mm": {
+          "label": "Swing Height Offset",
+          "unit": "mm",
+          "minimum": -40,
+          "maximum": 40,
+          "step": 1,
+          "value": 0
+        },
+        "wrist_out_mm": {
+          "label": "Swing Outward Offset",
+          "unit": "mm",
+          "minimum": -25,
+          "maximum": 45,
+          "step": 1,
+          "value": 0
+        },
+        "elbow_min_deg": {
+          "label": "Minimum Elbow Bend",
+          "unit": "°",
+          "minimum": 18,
+          "maximum": 55,
+          "step": 1,
+          "value": 32
+        },
+        "body_turn_pct": {
+          "label": "Torso Turn",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "body": {
+      "label": "Body Fit",
+      "section": "Body & Hair",
+      "review_view": "full_front",
+      "parameters": {
+        "height_offset_cm": {
+          "label": "Height Offset",
+          "unit": "cm",
+          "minimum": -8,
+          "maximum": 8,
+          "step": 0.5,
+          "value": 0
+        },
+        "shoulder_offset": {
+          "label": "Shoulder Width Offset",
+          "unit": "",
+          "minimum": -0.18,
+          "maximum": 0.18,
+          "step": 0.01,
+          "value": 0
+        },
+        "arm_spacing_cm": {
+          "label": "Arm Spacing Offset",
+          "unit": "cm",
+          "minimum": -1.5,
+          "maximum": 2.0,
+          "step": 0.1,
+          "value": 0
+        }
+      }
+    },
+    "face": {
+      "label": "Face",
+      "section": "Body & Hair",
+      "review_view": "bust_front",
+      "parameters": {
+        "head_width_pct": {
+          "label": "Head Width",
+          "unit": "%",
+          "minimum": 88,
+          "maximum": 112,
+          "step": 1,
+          "value": 100
+        },
+        "jaw_width_pct": {
+          "label": "Jaw Width",
+          "unit": "%",
+          "minimum": 85,
+          "maximum": 115,
+          "step": 1,
+          "value": 100
+        },
+        "eye_width_pct": {
+          "label": "Eye Width",
+          "unit": "%",
+          "minimum": 82,
+          "maximum": 120,
+          "step": 1,
+          "value": 100
+        },
+        "eye_spacing_pct": {
+          "label": "Eye Spacing",
+          "unit": "%",
+          "minimum": 88,
+          "maximum": 112,
+          "step": 1,
+          "value": 100
+        },
+        "nose_offset_mm": {
+          "label": "Nose Projection Offset",
+          "unit": "mm",
+          "minimum": -5,
+          "maximum": 5,
+          "step": 0.25,
+          "value": 0
+        }
+      }
+    },
+    "hair": {
+      "label": "Hair",
+      "section": "Body & Hair",
+      "review_view": "full_back",
+      "parameters": {
+        "length_pct": {
+          "label": "Long Hair Length",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 125,
+          "step": 1,
+          "value": 102.0
+        },
+        "volume_pct": {
+          "label": "Long Strand Width",
+          "unit": "%",
+          "minimum": 80,
+          "maximum": 135,
+          "step": 1,
+          "value": 104.0
+        },
+        "wave_pct": {
+          "label": "Wave & Curl Fluffiness",
+          "unit": "%",
+          "minimum": 60,
+          "maximum": 160,
+          "step": 2,
+          "value": 108.0
+        },
+        "bang_spread_pct": {
+          "label": "Bang Airiness & Parting",
+          "unit": "%",
+          "minimum": 65,
+          "maximum": 145,
+          "step": 2,
+          "value": 102.0
+        },
+        "crown_puff_pct": {
+          "label": "Crown & Temple Fluff",
+          "unit": "%",
+          "minimum": 70,
+          "maximum": 150,
+          "step": 2,
+          "value": 95.0
+        },
+        "side_fluff_pct": {
+          "label": "Side Wave Fullness",
+          "unit": "%",
+          "minimum": 70,
+          "maximum": 155,
+          "step": 2,
+          "value": 96.0
+        },
+        "bang_gap_mm": {
+          "label": "Bang-to-Head Clearance",
+          "unit": "mm",
+          "minimum": 1.5,
+          "maximum": 12.0,
+          "step": 0.5,
+          "value": 5.0
+        },
+        "moon_ring_pct": {
+          "label": "Crescent Hairpin Scale",
+          "unit": "%",
+          "minimum": 0,
+          "maximum": 120,
+          "step": 5,
+          "value": 70.0
+        }
+      }
+    },
+    "ears": {
+      "label": "Ears",
+      "section": "Body & Hair",
+      "review_view": "bust_profile",
+      "parameters": {
+        "size_pct": {
+          "label": "Ear Size",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 125,
+          "step": 1,
+          "value": 100
+        },
+        "projection_mm": {
+          "label": "Ear Projection",
+          "unit": "mm",
+          "minimum": 8,
+          "maximum": 18,
+          "step": 0.5,
+          "value": 11.5
+        },
+        "height_offset_mm": {
+          "label": "Ear Height Offset",
+          "unit": "mm",
+          "minimum": -12,
+          "maximum": 12,
+          "step": 0.5,
+          "value": 0
+        },
+        "front_offset_mm": {
+          "label": "Ear Forward Offset",
+          "unit": "mm",
+          "minimum": -8,
+          "maximum": 8,
+          "step": 0.5,
+          "value": 4.0
+        }
+      }
+    },
+    "earrings": {
+      "label": "Earrings",
+      "section": "Accessories",
+      "review_view": "bust_profile",
+      "parameters": {
+        "drop_mm": {
+          "label": "Earring Drop",
+          "unit": "mm",
+          "minimum": 8,
+          "maximum": 35,
+          "step": 0.5,
+          "value": 17
+        },
+        "size_pct": {
+          "label": "Gem Size",
+          "unit": "%",
+          "minimum": 65,
+          "maximum": 140,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "skirt": {
+      "label": "Base Skirt",
+      "section": "Outfit",
+      "review_view": "full_front",
+      "parameters": {
+        "hem_offset_mm": {
+          "label": "Hem Height Offset",
+          "unit": "mm",
+          "minimum": -60,
+          "maximum": 60,
+          "step": 1,
+          "value": 0
+        },
+        "flare_pct": {
+          "label": "Hem Flare",
+          "unit": "%",
+          "minimum": 80,
+          "maximum": 125,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "overdress": {
+      "label": "Overdress",
+      "section": "Outfit",
+      "review_view": "full_three_quarter",
+      "parameters": {
+        "side_hem_offset_mm": {
+          "label": "Side Hem Height Offset",
+          "unit": "mm",
+          "minimum": -45,
+          "maximum": 45,
+          "step": 1,
+          "value": 0
+        },
+        "tail_hem_offset_mm": {
+          "label": "Back Tail Height Offset",
+          "unit": "mm",
+          "minimum": -50,
+          "maximum": 50,
+          "step": 1,
+          "value": 0
+        },
+        "flare_pct": {
+          "label": "Panel Flare",
+          "unit": "%",
+          "minimum": 80,
+          "maximum": 125,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "cravat": {
+      "label": "Cravat",
+      "section": "Outfit",
+      "review_view": "bust_front",
+      "parameters": {
+        "length_mm": {
+          "label": "Cravat Length",
+          "unit": "mm",
+          "minimum": 75,
+          "maximum": 160,
+          "step": 1,
+          "value": 114
+        },
+        "width_deg": {
+          "label": "Cravat Width",
+          "unit": "°",
+          "minimum": 18,
+          "maximum": 50,
+          "step": 0.5,
+          "value": 32
+        }
+      }
+    },
+    "cape": {
+      "label": "Shoulder Cape",
+      "section": "Outfit",
+      "review_view": "bust_three_quarter",
+      "parameters": {
+        "flare_mm": {
+          "label": "Cape Flare",
+          "unit": "mm",
+          "minimum": 105,
+          "maximum": 170,
+          "step": 1,
+          "value": 135
+        },
+        "hem_drop_mm": {
+          "label": "Cape Hem Drop",
+          "unit": "mm",
+          "minimum": -5,
+          "maximum": 28,
+          "step": 0.5,
+          "value": 8
+        }
+      }
+    },
+    "sleeves": {
+      "label": "Puff Sleeves",
+      "section": "Outfit",
+      "review_view": "lace_detail",
+      "parameters": {
+        "puff_mm": {
+          "label": "Sleeve Puff",
+          "unit": "mm",
+          "minimum": 10,
+          "maximum": 34,
+          "step": 0.5,
+          "value": 19
+        },
+        "forearm_mm": {
+          "label": "Cuff Position from Elbow",
+          "unit": "mm",
+          "minimum": 85,
+          "maximum": 130,
+          "step": 1,
+          "value": 105
+        }
+      }
+    },
+    "boots": {
+      "label": "Boots",
+      "section": "Outfit",
+      "review_view": "full_side",
+      "parameters": {
+        "cuff_height_mm": {
+          "label": "Cuff Height from Ankle",
+          "unit": "mm",
+          "minimum": 95,
+          "maximum": 170,
+          "step": 1,
+          "value": 130
+        }
+      }
+    },
+    "belt": {
+      "label": "Belt",
+      "section": "Accessories",
+      "review_view": "waist_detail",
+      "parameters": {
+        "width_mm": {
+          "label": "Main Belt Width",
+          "unit": "mm",
+          "minimum": 12,
+          "maximum": 36,
+          "step": 0.5,
+          "value": 22
+        },
+        "height_offset_mm": {
+          "label": "Belt Height Offset",
+          "unit": "mm",
+          "minimum": -18,
+          "maximum": 18,
+          "step": 0.5,
+          "value": 0
+        }
+      }
+    },
+    "grimoire": {
+      "label": "Grimoire Charm",
+      "section": "Accessories",
+      "review_view": "belts_left",
+      "parameters": {
+        "size_pct": {
+          "label": "Grimoire Size",
+          "unit": "%",
+          "minimum": 70,
+          "maximum": 135,
+          "step": 1,
+          "value": 100
+        },
+        "drop_mm": {
+          "label": "Grimoire Drop",
+          "unit": "mm",
+          "minimum": 40,
+          "maximum": 110,
+          "step": 1,
+          "value": 70
+        },
+        "angle_deg": {
+          "label": "Belt Position",
+          "unit": "°",
+          "minimum": -65,
+          "maximum": -15,
+          "step": 1,
+          "value": -40
+        }
+      }
+    },
+    "staff": {
+      "label": "Staff",
+      "section": "Accessories",
+      "review_view": "full_front",
+      "parameters": {
+        "length_pct": {
+          "label": "Staff Length",
+          "unit": "%",
+          "minimum": 80,
+          "maximum": 120,
+          "step": 1,
+          "value": 100
+        },
+        "head_pct": {
+          "label": "Staff Head Size",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "bodice": {
+      "label": "Bodice",
+      "section": "Outfit",
+      "review_view": "bust_front",
+      "parameters": {
+        "neckline_offset_mm": {
+          "label": "Neckline Height Offset",
+          "unit": "mm",
+          "minimum": -15,
+          "maximum": 15,
+          "step": 1,
+          "value": 0
+        },
+        "shell_gap_mm": {
+          "label": "Bodice Fit Allowance",
+          "unit": "mm",
+          "minimum": 3,
+          "maximum": 10,
+          "step": 0.25,
+          "value": 5
+        }
+      }
+    },
+    "collar": {
+      "label": "Collar & Blouse",
+      "section": "Outfit",
+      "review_view": "bust_front",
+      "parameters": {
+        "upper_height_mm": {
+          "label": "Collar Top from Neck",
+          "unit": "mm",
+          "minimum": 18,
+          "maximum": 45,
+          "step": 0.5,
+          "value": 30
+        },
+        "shoulder_cover_mm": {
+          "label": "Blouse Shoulder Coverage",
+          "unit": "mm",
+          "minimum": 82,
+          "maximum": 106,
+          "step": 1,
+          "value": 94
+        }
+      }
+    },
+    "gloves": {
+      "label": "Gloves",
+      "section": "Outfit",
+      "review_view": "lace_detail",
+      "parameters": {
+        "cuff_length_mm": {
+          "label": "Cuff Reach from Wrist",
+          "unit": "mm",
+          "minimum": 50,
+          "maximum": 95,
+          "step": 1,
+          "value": 72
+        },
+        "star_size_pct": {
+          "label": "Glove Star Size",
+          "unit": "%",
+          "minimum": 70,
+          "maximum": 140,
+          "step": 1,
+          "value": 100
+        }
+      }
+    },
+    "stockings": {
+      "label": "Stockings",
+      "section": "Outfit",
+      "review_view": "full_side",
+      "parameters": {
+        "top_offset_mm": {
+          "label": "Garter Height Offset",
+          "unit": "mm",
+          "minimum": -25,
+          "maximum": 25,
+          "step": 1,
+          "value": 0
+        }
+      }
+    },
+    "spin": {
+      "label": "Spin",
+      "section": "Motion",
+      "review_view": "spin",
+      "parameters": {
+        "arm_clearance_deg": {
+          "label": "Skirt Clearance",
+          "unit": "°",
+          "minimum": 0,
+          "maximum": 15,
+          "step": 0.5,
+          "value": 9
+        }
+      }
+    }
+  },
+  "atlas": {
+    "prefix": "selene_atlas",
+    "blueprint": {
+      "primary_fabric_hex": "#463159",
+      "secondary_fabric_hex": "#F7F3F8",
+      "lining_hex": "#6ECAD6",
+      "trim_gold_hex": "#DEC082",
+      "stockings_hex": "#362645",
+      "leather_hex": "#322540",
+      "eye_color_hex": "#4ED2E8",
+      "hair_color_hex": "#BDA4EB",
+      "hair_accent_hex": "#8A6CC2",
+      "hair_root_hex": "#5D4983",
+      "accent_swatch_hex": "#BCA4E4",
+      "embroidered_borders": true
+    }
+  },
+  "fitted_layer_fields": {
+    "WhiteTie_Cravat": [
+      "z_bot",
+      "flare_r",
+      "solidify_m",
+      "bending_stiffness",
+      "mass"
+    ],
+    "Capelet_Mantle": [
+      "z_bot",
+      "flare_r",
+      "solidify_m",
+      "contact_gap_m"
+    ]
+  },
+  "layer_names": [
+    "WhiteDress_Skirt",
+    "PurpleDress_Side_L",
+    "PurpleDress_Side_R",
+    "PurpleDress_BackTail",
+    "WhiteTie_Cravat",
+    "Capelet_Mantle"
+  ],
+  "motion_views": {
+    "idle": {
+      "location": [
+        0,
+        -3.65,
+        0.94
+      ],
+      "target": [
+        0,
+        0,
+        0.92
+      ],
+      "lens": 62,
+      "resolution": [
+        576,
+        768
+      ],
+      "show_prop": true,
+      "review_frame": 1
+    },
+    "walk": {
+      "location": [
+        -2.0,
+        -3.1,
+        0.94
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "lens": 67.0,
+      "resolution": [
+        576,
+        768
+      ],
+      "show_prop": false,
+      "review_frame": 15
+    },
+    "jump": {
+      "location": [
+        -2.5,
+        -2.7,
+        1.12
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.96
+      ],
+      "lens": 67.0,
+      "resolution": [
+        576,
+        768
+      ],
+      "show_prop": false,
+      "review_frame": 21
+    },
+    "run": {
+      "location": [
+        -2.65,
+        -2.75,
+        1.04
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.88
+      ],
+      "lens": 66.0,
+      "resolution": [
+        576,
+        768
+      ],
+      "show_prop": false,
+      "review_frame": 12
+    },
+    "attack": {
+      "location": [
+        0.95,
+        -3.6,
+        1.24
+      ],
+      "target": [
+        -0.12,
+        -0.16,
+        1.04
+      ],
+      "lens": 44.0,
+      "follow_travel": false,
+      "track_prop_height": false,
+      "resolution": [
+        640,
+        640
+      ],
+      "show_prop": true,
+      "review_frame": 20
+    },
+    "breathe": {
+      "location": [
+        -0.42,
+        -1.38,
+        1.48
+      ],
+      "target": [
+        0.0,
+        -0.02,
+        1.42
+      ],
+      "lens": 72.0,
+      "follow_travel": false,
+      "track_prop_height": false,
+      "resolution": [
+        640,
+        640
+      ],
+      "show_prop": false,
+      "review_frame": 26
+    },
+    "spin": {
+      "location": [
+        -1.05,
+        -3.55,
+        1.12
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.88
+      ],
+      "lens": 58.0,
+      "follow_travel": false,
+      "track_prop_height": false,
+      "resolution": [
+        576,
+        768
+      ],
+      "show_prop": false,
+      "review_frame": 38
+    }
+  },
+  "motions": {
+    "breathe": "idle_breathe_5s",
+    "walk": "walk_graceful_5s",
+    "jump": "jump_hop_standard",
+    "run": "run_light_5s",
+    "attack": "attack_staff_swing_right",
+    "spin": "spin_pirouette_2turn"
+  },
+  "prop_prefixes": [
+    "Staff_"
+  ],
+  "prop_framing": {
+    "height": 2.03,
+    "scale": 0.85
+  }
+}

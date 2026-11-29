@@ -1,0 +1,6 @@
+{
+  "default_assembly": "selene_mage",
+  "assemblies": {
+    "selene_mage": "selene/recipe.json"
+  }
+}

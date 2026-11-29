@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "character-factory": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/absolute/path/to/agentic-character-foundry/server",
+        "run",
+        "--extra",
+        "mcp",
+        "python",
+        "-m",
+        "app.interfaces.mcp"
+      ]
+    }
+  }
+}

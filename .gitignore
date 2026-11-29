@@ -1,0 +1,33 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node / Vite / Frontend
+client/node_modules/
+/server/tools/runtime/node_modules/
+client/dist/
+client/.vite/
+client/*.tsbuildinfo
+
+# Generated Runtime Storage & Outputs (reproducible via CLI / presets)
+/deliverables/
+/scratch/
+/workspace/
+/samples/*/
+*.glb
+!original_*.glb
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
