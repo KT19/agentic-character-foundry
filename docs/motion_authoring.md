@@ -63,3 +63,12 @@ In the assembly, resolve each ID via [`resolve_motion_params`](../server/app/eng
    Always verify fingertip/thumb placement with close-up renders alongside `arm_angles` and garment `contacts`.
 
 During a hold, finger poses and the hand-to-prop transform stay locked. Because contact inspection runs post-bake, re-grips or releases should be authored as distinct hold intervals with their own poses. See [handheld_prop.py](../server/app/engine/blender/handheld_prop.py) and [grip_inspection.py](../server/app/engine/blender/grip_inspection.py).
+
+### Extending a solver for another character
+
+Keep mesh selections, grip coordinates, and intended contact regions in the character assembly. Expose reusable solver behavior through a profile option with a default that reproduces existing clips. For example, the overhead hammer profile enables `stabilize_grip` when its shaft approaches the forearm axis.
+
+For a shared solver change, compare the same existing character, recipe, Blender version, clip and frames before and after rebuilding. Inspect both saved builds for peak angles and their frame numbers, contact pairs, grip error and foot clearance. A saved delivery measures its own bake. Rebuild to verify changes to a solver. Record intentional attachment contact separately from free-moving surfaces before using intersection counts as acceptance thresholds.
+
+
+For visible jitter on a quiet clip, measure frame-to-frame motion and acceleration relative to the attachment bone using `measure-motion-quality --reference-bone`. Inspect neighboring free strands as separate contact groups, including their fittings. Adjust the rest shapes where they overlap, then use `smooth_baked_rotations` on the affected chains and clip when needed. Check the filtered bake again for both contact and motion.

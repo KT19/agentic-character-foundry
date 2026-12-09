@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 
@@ -22,6 +23,7 @@ class CylindricalGrip:
     radius_m: float
     half_span_m: float
     finger_rotations_deg: Mapping[str, tuple[tuple[float, float, float], ...]]
+    roll_deg: float = 0.0
 
     def __post_init__(self) -> None:
         axis = Vector(self.shaft_axis)
@@ -40,8 +42,11 @@ class CylindricalGrip:
                 set_bone_deg(rig, f"{finger}_{joint:02}.{side}", *rotation)
 
     def hand_matrix(self) -> Matrix:
-        """Place the prop's +Z on the shaft axis at the center of the grasp."""
-        matrix = Vector(self.shaft_axis).to_track_quat("Z", "X").to_matrix().to_4x4()
+        """Place the prop's +Z on the shaft axis at the center of the grasp, rolled by roll_deg."""
+        quat = Vector(self.shaft_axis).to_track_quat("Z", "X")
+        if self.roll_deg:
+            quat = quat @ Quaternion((0.0, 0.0, 1.0), math.radians(self.roll_deg))
+        matrix = quat.to_matrix().to_4x4()
         matrix.translation = Vector(self.center_m)
         return matrix
 

@@ -84,6 +84,18 @@ class JumpProfile:
     height_m: float = 0.20
     arm_spread_deg: float = 0.0
     extra_landing_clearance_deg: float = 6.0
+    crouch_pitch_deg: float = 9.0
+    landing_pitch_deg: float = 0.0
+    landing_drop_m: float = 0.0
+    finger_curl: float = 0.14
+    thumb_oppose: float = 0.10
+
+
+def _landing_impact(frame: int, profile: JumpProfile) -> float:
+    landing = profile.landing_frame
+    return smoothstep((frame - landing + 1) / 3) * (
+        1.0 - smoothstep((frame - landing - 3) / max(2, profile.frames - landing - 2))
+    )
 
 
 def sample_jump(
@@ -97,25 +109,59 @@ def sample_jump(
     local = max(1, frame - profile.hold_frames)
     crouch, rise = hop_phases(local, takeoff=profile.takeoff_frame, landing=profile.landing_frame, end=profile.frames)
     landing = smoothstep((local - profile.landing_frame + 4) / 4) * (1.0 - smoothstep((local - profile.landing_frame) / 5))
+    post_impact = _landing_impact(local, profile)
     arm_clearance = profile.extra_landing_clearance_deg * smoothstep((profile.height_m - .20) / .04) * landing
-    set_bone_deg(rig, "spine_02", rx=9 * crouch - 3 * rise)
-    set_bone_deg(rig, "head", rx=-4 * crouch + 2 * rise)
+    impact_pitch = profile.landing_pitch_deg * post_impact
+    if impact_pitch > 0.0:
+        set_bone_deg(rig, "pelvis", rx=0.35 * impact_pitch)
+        set_bone_deg(rig, "spine_01", rx=0.45 * impact_pitch + 0.30 * (profile.crouch_pitch_deg - 9.0) * crouch)
+    set_bone_deg(rig, "spine_02", rx=profile.crouch_pitch_deg * crouch - 3 * rise + impact_pitch)
+    set_bone_deg(rig, "head", rx=-4 * crouch + 2 * rise - 0.35 * impact_pitch)
     for side, bias in (("R", 1), ("L", -1)):
         set_leg_pose(
             rig, side,
-            hip_forward_deg=18 * crouch + (8 + 3 * bias) * rise,
-            knee_bend_deg=34 * crouch + (20 + 6 * bias) * rise,
-            ankle_point_deg=(-10 * crouch + 9 * rise),
+            hip_forward_deg=18 * crouch + (8 + 3 * bias) * rise + 0.9 * impact_pitch,
+            knee_bend_deg=34 * crouch + (20 + 6 * bias) * rise + 1.6 * impact_pitch,
+            ankle_point_deg=(-10 * crouch + 9 * rise - 0.5 * impact_pitch),
         )
         set_arm_pose(
             rig, side,
-            arm_raise_deg=arm_rest_deg + 3 * crouch + (6 + profile.arm_spread_deg) * rise + arm_clearance,
-            arm_forward_deg=2 - 16 * crouch + 22 * rise,
-            elbow_bend_deg=5 + 9 * crouch + 19 * rise,
+            arm_raise_deg=arm_rest_deg + 3 * crouch + (6 + profile.arm_spread_deg) * rise + arm_clearance + 0.4 * impact_pitch,
+            arm_forward_deg=2 - 16 * crouch + 22 * rise + 0.8 * impact_pitch,
+            elbow_bend_deg=5 + 9 * crouch + 19 * rise + 0.7 * impact_pitch,
             wrist_twist_deg=6,
         )
-        set_hand_gesture(rig, side, curl=.14 + .1 * (crouch + rise), thumb_oppose=.10)
+        curl_anim = 0.1 * (crouch + rise) if profile.finger_curl < 0.45 else 0.04 * (crouch + rise)
+        set_hand_gesture(rig, side, curl=min(1.0, profile.finger_curl + curl_anim), thumb_oppose=profile.thumb_oppose)
     return profile.height_m * rise, 0.0, 0.0
+
+
+def place_jump_feet(
+    rig: bpy.types.Object, frame: int, origin: Vector, *, profile: JumpProfile,
+) -> None:
+    """Keep both feet planted at origin during pre-jump crouch & post-landing impact absorption."""
+    local = max(1, frame - profile.hold_frames)
+    crouch, rise = hop_phases(local, takeoff=profile.takeoff_frame, landing=profile.landing_frame, end=profile.frames)
+    if rise > 0.02:
+        return
+    grounded = 1.0 - smoothstep(rise / 0.02)
+    post_impact = _landing_impact(local, profile)
+    targets = {
+        side: origin + rig.pose.bones[f"foot.{side}"].bone.head_local
+        for side in ("L", "R")
+    }
+    drop = (profile.landing_drop_m * (0.65 * crouch + post_impact)) * grounded
+    for side, target in targets.items():
+        thigh, shin = (rig.pose.bones[f"{name}.{side}"] for name in ("thigh", "shin"))
+        delta = thigh.head - target
+        reach = thigh.bone.length + shin.bone.length - 0.001
+        drop = max(drop, delta.z - math.sqrt(max(0.0, reach ** 2 - delta.xy.length_squared)))
+    pelvis = rig.pose.bones["pelvis"]
+    pelvis.location += pelvis.bone.matrix_local.to_3x3().inverted() @ Vector((0, 0, -drop * grounded))
+    bpy.context.view_layer.update()
+    for side, target in targets.items():
+        reach_foot(rig, side, target, Vector((0, -1, 0)))
+        rig.pose.bones[f"toe.{side}"].rotation_euler = (0, 0, 0)
 
 
 @dataclass(frozen=True)
@@ -139,6 +185,11 @@ class GaitProfile:
     bounce_m: float
     pelvis_yaw_deg: float = 6.0
     chest_yaw_deg: float = -6.7
+    stomp_drop_m: float = 0.0
+    pelvis_roll_deg: float = 0.0
+    chest_roll_deg: float = 0.0
+    knee_base_deg: float = 5.0
+    stomp_sharpness: float = 1.0
 
 
 def sample_gait(
@@ -150,17 +201,51 @@ def sample_gait(
     activity = ramp_in * smoothstep((profile.frames - frame) / 9)
     phase = (frame - 6) * math.tau / profile.cycle_frames
     swing = math.sin(phase)
-    set_bone_deg(rig, "pelvis", ry=profile.pelvis_yaw_deg * activity * swing)
-    set_bone_deg(rig, "spine_01", rx=profile.lower_spine_pitch_deg * activity)
-    set_bone_deg(rig, "spine_02", rx=profile.chest_pitch_deg * activity, ry=profile.chest_yaw_deg * activity * swing)
-    set_bone_deg(rig, "head", rx=profile.head_pitch_deg * activity, ry=1.2 * swing * activity)
+
+    # Heavy stomp impact pulse: sharp downward knee/pelvis sink right after each foot plant
+    # (occurs twice per stride cycle when cos(2*phase) crosses into stance support).
+    stomp_pulse = 0.0
+    if profile.stomp_drop_m > 0.0:
+        # Sharp asymmetric pulse peaking right after heel strike (phase ~ pi/4 and 5*pi/4).
+        impact_wave = max(0.0, math.sin(2.0 * phase))
+        stomp_pulse = (impact_wave ** (1.6 * profile.stomp_sharpness)) * activity
+
+    set_bone_deg(
+        rig,
+        "pelvis",
+        ry=profile.pelvis_yaw_deg * activity * swing,
+        rz=profile.pelvis_roll_deg * activity * swing,
+    )
+    set_bone_deg(
+        rig,
+        "spine_01",
+        rx=(profile.lower_spine_pitch_deg + 4.5 * stomp_pulse) * activity,
+    )
+    set_bone_deg(
+        rig,
+        "spine_02",
+        rx=(profile.chest_pitch_deg + 3.0 * stomp_pulse) * activity,
+        ry=profile.chest_yaw_deg * activity * swing,
+        rz=profile.chest_roll_deg * activity * swing,
+    )
+    set_bone_deg(
+        rig,
+        "head",
+        rx=(profile.head_pitch_deg - 2.0 * stomp_pulse) * activity,
+        ry=1.2 * swing * activity,
+    )
+    stomp_knee_deg = 220.0 * profile.stomp_drop_m * stomp_pulse
     for side, angle in (("R", phase), ("L", phase + math.pi)):
         step = math.sin(angle)
-        lift = (0.5 + 0.5 * math.cos(angle - .25)) ** 2.4
+        lift = (0.5 + 0.5 * math.cos(angle - .25)) ** (2.4 * profile.stomp_sharpness)
+        stance_load = max(0.0, -math.cos(angle)) * stomp_pulse
+        # High-knee thigh lift during heavy stomp swing phase so each step clearly marches and slams down
+        thigh_lift_deg = 22.0 * lift if profile.stomp_drop_m > 0.0 else 0.0
         set_leg_pose(
-            rig, side, hip_forward_deg=(profile.hip_swing_deg * step + 1) * activity,
-            knee_bend_deg=(5 + profile.knee_lift_deg * lift) * activity,
-            ankle_point_deg=(-8 * step + 4 * math.cos(angle + .5)) * activity,
+            rig, side,
+            hip_forward_deg=(profile.hip_swing_deg * step + 1 + thigh_lift_deg + 0.35 * stomp_knee_deg * stance_load) * activity,
+            knee_bend_deg=(profile.knee_base_deg + profile.knee_lift_deg * lift + stomp_knee_deg * (0.45 + 0.55 * stance_load)) * activity,
+            ankle_point_deg=(-8 * step + 4 * math.cos(angle + .5) - 0.30 * stomp_knee_deg * stance_load) * activity,
             toe_bend_deg=12 * ((.5 - .5 * step) ** 2.5) * activity,
         )
         set_arm_pose(
@@ -172,6 +257,52 @@ def sample_gait(
         set_hand_gesture(rig, side, curl=.14 + profile.finger_curl * activity, thumb_oppose=.10)
     ground_lift = profile.bounce_m * activity * max(0.0, math.cos(phase * 2) - .46)**2
     return ground_lift, travel, profile.sway_m * activity * swing
+
+
+def place_gait_feet(
+    rig: bpy.types.Object, frame: int, origin: Vector, *, profile: GaitProfile, step_height_m: float,
+) -> None:
+    """Alternate planted feet and ease the swinging ankle between successive footprints."""
+    duration = profile.frames - 1
+    count = max(2, round(2 * duration / profile.cycle_frames))
+    phase = (frame - 1) * count / duration
+    step = min(count - 1, int(phase))
+    progress = smootherstep(phase - step)
+
+    def footprint(index: int) -> float:
+        if index < 0:
+            return 0.0
+        offset = duration if index >= count - 2 else (index + 1.5) * duration / count
+        return ramped_travel(offset, profile.frames, profile.speed)
+
+    targets = {}
+    for parity, side in enumerate(("R", "L")):
+        swinging = step % 2 == parity
+        if swinging:
+            start, end = footprint(step - 2), footprint(step)
+            distance = start + (end - start) * progress
+            height = min(step_height_m, abs(end - start) / 3) * math.sin(math.pi * progress)
+        else:
+            distance, height = footprint(step - 1), 0.0
+        foot = rig.pose.bones[f"foot.{side}"]
+        targets[side] = origin + foot.bone.head_local + Vector((0, -distance, height))
+        rig.pose.bones[f"toe.{side}"].rotation_euler = (0, 0, 0)
+
+    # Lower the hips only as far as needed to keep both ankle targets within leg reach.
+    # Absorb load just after touchdown, fading in and out at the ends of the clip.
+    load = max(0.0, math.sin(2 * math.pi * (phase - step)))
+    envelope = smoothstep((frame - 1) / 6) * smoothstep((profile.frames - frame) / 6)
+    drop = profile.stomp_drop_m * load ** profile.stomp_sharpness * envelope
+    for side, target in targets.items():
+        thigh, shin = (rig.pose.bones[f"{name}.{side}"] for name in ("thigh", "shin"))
+        delta = thigh.head - target
+        reach = thigh.bone.length + shin.bone.length - 0.001
+        drop = max(drop, delta.z - math.sqrt(max(0.0, reach ** 2 - delta.xy.length_squared)))
+    pelvis = rig.pose.bones["pelvis"]
+    pelvis.location += pelvis.bone.matrix_local.to_3x3().inverted() @ Vector((0, 0, -drop))
+    bpy.context.view_layer.update()
+    for side, target in targets.items():
+        reach_foot(rig, side, target, Vector((0, -1, 0)))
 
 
 @dataclass(frozen=True)

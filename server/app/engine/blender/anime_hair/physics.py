@@ -32,6 +32,12 @@ class HairChainSpec:
     outward_dir: tuple[float, float, float] = (0.0, 1.0, 0.0)
     collider_clearance_m: float = 0.010
     torso_follow: float = 0.25
+    axial_bounce: float = 0.0
+    max_joint_speed_deg_s: float | None = None
+
+    def __post_init__(self) -> None:
+        if self.max_joint_speed_deg_s is not None and self.max_joint_speed_deg_s <= 0:
+            raise ValueError("Maximum joint speed must be positive.")
 
 
 @dataclass(frozen=True)
@@ -523,6 +529,7 @@ def bake_hair_spring_chains(
 
         # Continuous sub-stepped spring-chain integration per chain
         solved_quats: list[list[list[Quaternion]]] = []
+        solved_axial_scales: list[list[list[float]] | None] = []
         for c_idx, item in enumerate(built_chains):
             spec = item.spec
             n_segs = len(item.bone_names)
@@ -541,8 +548,12 @@ def bake_hair_spring_chains(
             # Initialize joints cleanly at frame 0 target
             pos = [p_track[0] @ p_rest[k] for k in range(n_segs + 1)]
             vel = [Vector((0.0, 0.0, 0.0)) for _ in range(n_segs + 1)]
+            axial_disp = [0.0] * n_segs
+            axial_vel = [0.0] * n_segs
+            prev_root_vel_z = 0.0
 
             frame_positions: list[list[Vector]] = []
+            frame_axial: list[list[float]] | None = [] if spec.axial_bounce > 0.0 else None
 
             for fi in range(len(frames)):
                 collision_surfaces = (static_bvh, deforming_track[fi] if deforming_track else None)
@@ -553,6 +564,11 @@ def bake_hair_spring_chains(
 
                 caps_f0 = [(bone_tracks[cap.bone_name][max(0, fi - 1)], cap) for cap in capsules]
                 caps_f1 = [(bone_tracks[cap.bone_name][fi], cap) for cap in capsules]
+
+                if frame_axial is not None:
+                    root_vel_z = ((m_p1 @ p_rest[0]).z - (m_p0 @ p_rest[0]).z) / dt_frame if fi > 0 else 0.0
+                    root_acc_z = (root_vel_z - prev_root_vel_z) / dt_frame if fi > 1 else 0.0
+                    prev_root_vel_z = root_vel_z
 
                 n_sub = 1 if fi == 0 else substeps
                 for si in range(1, n_sub + 1):
@@ -566,6 +582,17 @@ def bake_hair_spring_chains(
                     vel[0] = (m_p1 @ p_rest[0] - m_p0 @ p_rest[0]) / dt_frame
                     mp_rot3 = mp.to_3x3().normalized()
                     gbias_chain = rest_grav_bias_parent[c_idx]
+
+                    if frame_axial is not None:
+                        for seg_i in range(n_segs):
+                            omega_ax = math.tau * (spec.stiffness_hz * 1.65)
+                            zeta_ax = max(0.22, spec.damping_ratio)
+                            weight_fac = 0.55 + 0.45 * ((seg_i + 1) / n_segs)
+                            # Downward stomp deceleration (positive root_acc_z on landing) stretches/bounces heavy braid
+                            drive = -root_acc_z * spec.axial_bounce * 0.012 * weight_fac
+                            a_ax = drive - (omega_ax ** 2) * axial_disp[seg_i] - 2.0 * zeta_ax * omega_ax * axial_vel[seg_i]
+                            axial_vel[seg_i] += a_ax * dt_sub
+                            axial_disp[seg_i] = max(-0.08, min(0.11, axial_disp[seg_i] + axial_vel[seg_i] * dt_sub))
 
                     for k in range(1, n_segs + 1):
                         prev_pk = pos[k].copy()
@@ -677,6 +704,8 @@ def bake_hair_spring_chains(
                         pos[k] = new_pk
 
                 frame_positions.append([p.copy() for p in pos])
+                if frame_axial is not None:
+                    frame_axial.append([1.0 + displacement for displacement in axial_disp])
 
             # Light 3-frame Gaussian temporal smoothing on solved joint positions to guarantee zero micro-jitter
             smoothed_pos: list[list[Vector]] = []
@@ -693,11 +722,11 @@ def bake_hair_spring_chains(
                     p_fixed = row_s[k - 1] + (p_avg - row_s[k - 1]).normalized() * lengths[k - 1]
                     row_s.append(p_fixed)
                 smoothed_pos.append(row_s)
+            solved_axial_scales.append(frame_axial)
 
-            # Convert continuous joint positions into local pose_bone quaternions per frame
+            # Convert continuous joint positions into local pose bone rotations.
             chain_q_frames: list[list[Quaternion]] = [[] for _ in range(n_segs)]
-            for fi, f in enumerate(frames):
-                mp = p_track[fi]
+            for fi, mp in enumerate(p_track):
                 # Track cumulative world rotation of parent bone down the chain (pure math, zero scene updates!)
                 parent_rot_3 = mp.to_3x3().normalized()
                 # Parent bone's edit-mode local 3x3:
@@ -717,17 +746,31 @@ def bake_hair_spring_chains(
                     q_local = rot_local_3.to_quaternion().normalized()
                     if chain_q_frames[k] and chain_q_frames[k][-1].dot(q_local) < 0.0:
                         q_local = -q_local
+                    if chain_q_frames[k] and spec.max_joint_speed_deg_s is not None:
+                        previous = chain_q_frames[k][-1]
+                        angle = previous.rotation_difference(q_local).angle
+                        max_step = math.radians(spec.max_joint_speed_deg_s) * dt_frame
+                        if angle > max_step:
+                            q_local = previous.slerp(q_local, max_step / angle)
+                            rot_world_3 = zero_pose_world_3 @ q_local.to_matrix() @ zero_pose_world_3.inverted()
                     chain_q_frames[k].append(q_local)
                     cur_arm_rot = rot_world_3 @ cur_arm_rot
 
             solved_quats.append(chain_q_frames)
 
         # Write all keyframes cleanly
-        for item, chain_q_frames in zip(built_chains, solved_quats, strict=True):
-            for bname, q_list in zip(item.bone_names, chain_q_frames, strict=True):
+        for item, chain_q_frames, chain_ax_frames in zip(built_chains, solved_quats, solved_axial_scales, strict=True):
+            for seg_i, (bname, q_list) in enumerate(zip(item.bone_names, chain_q_frames, strict=True)):
                 pb = rig.pose.bones[bname]
-                for f, q_val in zip(frames, q_list, strict=True):
+                pb.rotation_mode = "QUATERNION"
+                for fi, (f, q_val) in enumerate(zip(frames, q_list, strict=True)):
                     pb.rotation_quaternion = q_val
                     pb.keyframe_insert(data_path="rotation_quaternion", frame=f)
+                    if chain_ax_frames is not None:
+                        sy = chain_ax_frames[fi][seg_i]
+                        # Volume-preserving squash & stretch along bone Y axis
+                        s_rad = 1.0 / math.sqrt(max(0.5, sy))
+                        pb.scale = (s_rad, sy, s_rad)
+                        pb.keyframe_insert(data_path="scale", frame=f)
     finally:
         scene.frame_set(current)

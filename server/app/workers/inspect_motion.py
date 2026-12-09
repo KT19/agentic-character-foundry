@@ -259,6 +259,7 @@ def inspect_motion(options):
         **({"jump_trace": feet.frames, "touchdown_frame": (clip or {}).get("touchdown", action.get("touchdown_frame"))}
            if feet is not None and options["motion"] == "jump" else {}),
         **({"foot_trace": feet.frames} if feet is not None and options["motion"] != "jump" else {}),
+        **({"grounded_ankle_step_mm": feet.grounded_ankle_steps} if feet is not None else {}),
         "contacts": {name: summary for name, summary, _ in checks},
     }
 

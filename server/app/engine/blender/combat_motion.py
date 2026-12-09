@@ -69,6 +69,9 @@ class SwingAttackProfile:
     offhand_windup_forward_deg: float = 14.0
     offhand_lunge_forward_deg: float = -16.0
     offhand_elbow_bend_deg: float = 18.0
+    offhand_finger_curl: float = 0.18
+    offhand_thumb_oppose: float = 0.10
+    stabilize_grip: bool = False
 
 
 def _sample_swing_vector(
@@ -157,7 +160,7 @@ def sample_swing_attack(
         arm_forward_deg=4.0 + profile.offhand_windup_forward_deg * load + profile.offhand_lunge_forward_deg * lunge,
         elbow_bend_deg=10.0 + profile.offhand_elbow_bend_deg * load + 8.0 * lunge,
     )
-    set_hand_gesture(rig, offhand, curl=0.18, thumb_oppose=0.10)
+    set_hand_gesture(rig, offhand, curl=profile.offhand_finger_curl, thumb_oppose=profile.offhand_thumb_oppose)
 
     wrist_offset = _sample_swing_vector(
         frame, profile, profile.ready_wrist_offset, profile.windup_wrist_offset,
@@ -184,6 +187,7 @@ def sample_swing_attack(
         hand_shaft_axis=Vector(profile.grip.shaft_axis),
         soft_reach_m=profile.soft_reach_m,
         min_elbow_bend_deg=profile.min_elbow_bend_deg if min_elbow_bend_deg is None else min_elbow_bend_deg,
+        stabilize_grip=profile.stabilize_grip,
         forearm_twist_share=profile.forearm_twist_share,
         max_wrist_bend_deg=profile.max_wrist_bend_deg,
     )

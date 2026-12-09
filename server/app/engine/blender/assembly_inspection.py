@@ -34,6 +34,7 @@ class FootTrace:
             self.soles = {}
         self.reference = float(rig.get("assembly_ground_z", rig.matrix_world.translation.z))
         self.frames = []
+        self.grounded_ankle_steps = {}
 
     def record(self, frame, graph):
         bones = self.rig.pose.bones
@@ -54,6 +55,14 @@ class FootTrace:
             side: [round(float(axis), 6) for axis in (self.rig.matrix_world @ ankle.head).xy]
             for side in self.soles if (ankle := bones.get(f"foot.{side}")) is not None
         }
+        if self.frames and self.frames[-1]["frame"] == frame - 1:
+            previous = self.frames[-1]
+            for side, position in row["ankle_xy_m"].items():
+                clearance = row["sole_clearance_m"].get(side)
+                last_clearance = previous["sole_clearance_m"].get(side)
+                if clearance is not None and last_clearance is not None and max(abs(clearance), abs(last_clearance)) <= 0.002:
+                    distance_mm = 1000 * math.dist(position, previous["ankle_xy_m"][side])
+                    _record_extreme(self.grounded_ankle_steps, side, frame, distance_mm)
         self.frames.append(row)
 
 
