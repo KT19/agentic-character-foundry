@@ -1,0 +1,307 @@
+{
+  "profile": {
+    "preset": "thorgrim_warden",
+    "body_parameters": {
+      "height_m": 1.38,
+      "head_scale": 0.65,
+      "neck_length": -0.55,
+      "neck_thickness": 0.95,
+      "leg_length_ratio": -0.75,
+      "arm_length_ratio": -0.10,
+      "shoulder_width": 1.15,
+      "chest_width": 1.15,
+      "chest_depth": 1.05,
+      "bust_size": 0.0,
+      "waist_width": 1.05,
+      "waist_depth": 0.95,
+      "hip_width": 0.85,
+      "hip_depth": 0.60,
+      "arm_thickness": 1.15,
+      "thigh_thickness": 1.10,
+      "calf_thickness": 1.05,
+      "hand_scale": 0.95,
+      "foot_scale": 0.95,
+      "muscle_tone": 1.20
+    },
+    "face_parameters": {
+      "head_width_scale": 1.14,
+      "head_height_scale": 0.98,
+      "jaw_width_scale": 1.15,
+      "chin_length_scale": 1.05,
+      "jaw_recess": 0.65,
+      "jaw_throat_rise_deg": 6.0,
+      "chin_sharpness": 0.15,
+      "cheek_fullness": 0.72,
+      "nose_projection_mm": 13.5,
+      "nose_height_offset_mm": -1.5,
+      "nose_bridge_smoothness": 0.45,
+      "eye_width_scale": 0.86,
+      "eye_height_scale": 0.72,
+      "eye_spacing_scale": 1.02,
+      "eye_height_offset_mm": 1.0,
+      "eye_outer_lift": -0.10,
+      "iris_scale": 0.86,
+      "lash_thickness": 0.70,
+      "mouth_width_scale": 1.10,
+      "mouth_smile": -0.05,
+      "brow_height_mm": -2.5,
+      "brow_thickness": 1.55,
+      "skin_base_hex": "#DDA27E",
+      "skin_shadow_hex": "#A86D4E",
+      "cheek_blush_hex": "#C9755A",
+      "cheek_blush_strength": 0.18,
+      "iris_top_hex": "#3B2415",
+      "iris_bottom_hex": "#C47D32",
+      "lash_hex": "#3B1E10",
+      "brow_hex": "#9E3B18",
+      "lip_hex": "#B56F56",
+      "normal_transfer_strength": 0.35,
+      "sdf_shadow_strength": 0.18,
+      "sdf_shadow_softness": 0.10,
+      "bangs_shadow_strength": 0.10,
+      "face_outline_mm": 0.0
+    },
+    "skirt_hem_z": 0.40,
+    "arm_offset_cm": 3.2,
+    "layer_overrides": {}
+  },
+  "studio_name": "Thorgrim Ironhart",
+  "components": {
+    "body": {
+      "label": "Body & Stance",
+      "review_view": "full_front",
+      "parameters": {
+        "height_offset_cm": {
+          "label": "Height Offset",
+          "unit": "cm",
+          "minimum": -10,
+          "maximum": 12,
+          "step": 1,
+          "value": 0
+        },
+        "shoulder_offset": {
+          "label": "Shoulder Breadth",
+          "unit": "",
+          "minimum": -0.25,
+          "maximum": 0.25,
+          "step": 0.05,
+          "value": 0.0
+        },
+        "arm_spacing_cm": {
+          "label": "Arm Spacing",
+          "unit": "cm",
+          "minimum": -2.0,
+          "maximum": 3.0,
+          "step": 0.2,
+          "value": 0.0
+        }
+      },
+      "section": "Body"
+    },
+    "beard": {
+      "label": "Braided Beard",
+      "review_view": "bust_front",
+      "parameters": {
+        "length_pct": {
+          "label": "Beard Length",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 125,
+          "step": 2,
+          "value": 100
+        },
+        "volume_pct": {
+          "label": "Braid Volume",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 2,
+          "value": 100
+        },
+        "stiffness_hz": {
+          "label": "Beard Stiffness",
+          "unit": "Hz",
+          "minimum": 1.2,
+          "maximum": 4.0,
+          "step": 0.1,
+          "value": 2.1
+        }
+      },
+      "section": "Head"
+    },
+    "armor": {
+      "label": "Plate & Pauldrons",
+      "review_view": "full_three_quarter",
+      "parameters": {
+        "pauldron_scale_pct": {
+          "label": "Pauldron Scale",
+          "unit": "%",
+          "minimum": 80,
+          "maximum": 125,
+          "step": 2,
+          "value": 100
+        },
+        "fur_volume_pct": {
+          "label": "Fur Mantle Volume",
+          "unit": "%",
+          "minimum": 75,
+          "maximum": 130,
+          "step": 2,
+          "value": 100
+        }
+      },
+      "section": "Armor"
+    },
+    "tabard": {
+      "label": "Runic Tabards",
+      "review_view": "full_front",
+      "parameters": {
+        "hem_offset_mm": {
+          "label": "Hem Offset",
+          "unit": "mm",
+          "minimum": -60,
+          "maximum": 60,
+          "step": 5,
+          "value": 0
+        }
+      },
+      "section": "Cloth"
+    },
+    "walk": {
+      "label": "Heavy Stomp Walk",
+      "review_view": "full_three_quarter",
+      "parameters": {
+        "cycle_frames": {
+          "label": "Stride Cycle",
+          "unit": "f",
+          "minimum": 26,
+          "maximum": 48,
+          "step": 2,
+          "value": 36
+        },
+        "speed_pct": {
+          "label": "Walk Speed",
+          "unit": "%",
+          "minimum": 60,
+          "maximum": 140,
+          "step": 5,
+          "value": 100
+        },
+        "stomp_drop_mm": {
+          "label": "Stomp Impact Drop",
+          "unit": "mm",
+          "minimum": 15,
+          "maximum": 85,
+          "step": 5,
+          "value": 55
+        },
+        "arm_swing_deg": {
+          "label": "Free Arm Swing",
+          "unit": "°",
+          "minimum": 6,
+          "maximum": 28,
+          "step": 1,
+          "value": 16
+        }
+      },
+      "section": "Motion"
+    },
+    "jump": {
+      "label": "Heavy Stomp Hop",
+      "review_view": "full_three_quarter",
+      "parameters": {
+        "height_cm": {
+          "label": "Hop Height",
+          "unit": "cm",
+          "minimum": 8,
+          "maximum": 24,
+          "step": 1,
+          "value": 14
+        }
+      },
+      "section": "Motion"
+    }
+  },
+  "layer_names": [
+    "Front_Tabard",
+    "Back_Tabard",
+    "Fur_Cloak"
+  ],
+  "fitted_layer_fields": {},
+  "atlas": {
+    "prefix": "thorgrim_atlas",
+    "blueprint": {
+      "hair_color_hex": "#B8471B",
+      "hair_accent_hex": "#E07538",
+      "hair_root_hex": "#6E230B",
+      "primary_fabric_hex": "#7D2322",
+      "secondary_fabric_hex": "#CFC1AD",
+      "lining_hex": "#4D1716",
+      "trim_gold_hex": "#C8923E",
+      "stockings_hex": "#4C2A22",
+      "leather_hex": "#4A2C1D",
+      "eye_color_hex": "#C47D32",
+      "accent_swatch_hex": "#FF9C2A",
+      "embroidered_borders": true
+    }
+  },
+  "motion_views": {
+    "idle": {
+      "location": [-1.8, -2.9, 0.86],
+      "target": [0.0, 0.0, 0.72],
+      "lens": 60.0,
+      "resolution": [576, 768],
+      "show_prop": false,
+      "review_frame": 12
+    },
+    "breathe": {
+      "location": [-0.45, -1.25, 1.18],
+      "target": [0.0, -0.02, 1.12],
+      "lens": 70.0,
+      "follow_travel": false,
+      "track_prop_height": false,
+      "resolution": [640, 640],
+      "show_prop": false,
+      "review_frame": 30
+    },
+    "walk": {
+      "location": [-2.25, -2.65, 0.90],
+      "target": [0.0, 0.0, 0.72],
+      "lens": 60.0,
+      "resolution": [576, 768],
+      "show_prop": false,
+      "review_frame": 24
+    },
+    "jump": {
+      "location": [-2.25, -2.65, 0.95],
+      "target": [0.0, 0.0, 0.78],
+      "lens": 60.0,
+      "resolution": [576, 768],
+      "show_prop": false,
+      "review_frame": 22
+    },
+    "attack": {
+      "location": [-2.35, -2.85, 1.05],
+      "target": [-0.08, -0.18, 0.82],
+      "lens": 48.0,
+      "follow_travel": false,
+      "track_prop_height": false,
+      "resolution": [640, 640],
+      "show_prop": true,
+      "review_frame": 25
+    }
+  },
+  "motions": {
+    "breathe": "idle_heavy_breathe_5s",
+    "walk": "walk_heavy_stomp_5s",
+    "jump": "jump_heavy_stomp",
+    "attack": "attack_hammer_smash_right"
+  },
+  "prop_prefixes": [
+    "Hammer_"
+  ],
+  "prop_framing": {
+    "height": 1.48,
+    "scale": 0.92
+  }
+}

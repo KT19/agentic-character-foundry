@@ -41,6 +41,56 @@
       "step_forward_m": 0.35
     }
   },
+  "attack_hammer_smash_right": {
+    "generator": "swing_attack",
+    "base": null,
+    "description": "Heavy overhead-to-ground right-hand (-X) warhammer smash with high windup, crushing 7-frame slam, and heavy recovery.",
+    "tags": [
+      "combat",
+      "attack",
+      "hammer",
+      "heavy",
+      "right_hand"
+    ],
+    "params": {
+      "frames": 54,
+      "windup_frame": 18,
+      "strike_frame": 25,
+      "follow_frame": 40,
+      "side": "R",
+      "ready_wrist_offset": [0.28, -0.52, -0.42],
+      "windup_wrist_offset": [0.26, -0.52, 0.20],
+      "strike_wrist_offset": [0.22, -0.58, -0.68],
+      "follow_wrist_offset": [0.20, -0.56, -0.71],
+      "ready_shaft": [-0.06, -0.55, 0.83],
+      "windup_shaft": [-0.08, 0.06, 0.99],
+      "strike_shaft": [0.20, -0.95, 0.24],
+      "follow_shaft": [0.22, -0.95, 0.20],
+      "elbow_pole": [-0.42, -0.12, -0.95],
+      "min_elbow_bend_deg": 24.0,
+      "soft_reach_m": 0.035,
+      "stabilize_grip": true,
+      "forearm_twist_share": 0.60,
+      "max_wrist_bend_deg": 24.0,
+      "pelvis_windup_yaw_deg": -8.0,
+      "pelvis_strike_yaw_deg": 14.0,
+      "chest_windup_yaw_deg": -11.0,
+      "chest_strike_yaw_deg": 17.0,
+      "chest_windup_pitch_deg": -5.0,
+      "chest_strike_pitch_deg": 14.0,
+      "lower_spine_pitch_deg": 6.0,
+      "neck_windup_pitch_deg": -2.5,
+      "neck_strike_pitch_deg": 0.0,
+      "head_windup_pitch_deg": -3.5,
+      "head_strike_pitch_deg": -3.5,
+      "windup_dip_m": 0.028,
+      "lunge_dip_m": 0.110,
+      "step_forward_m": 0.28,
+      "offhand_arm_rest_deg": -13.0,
+      "offhand_finger_curl": 0.72,
+      "offhand_thumb_oppose": 0.58
+    }
+  },
   "idle_breathe_5s": {
     "generator": "breathe",
     "base": null,
@@ -63,6 +113,50 @@
       "sway_m": 0.004,
       "blink_frames": [26, 86],
       "blink_duration": 6
+    }
+  },
+  "idle_heavy_breathe_5s": {
+    "generator": "breathe",
+    "base": "idle_breathe_5s",
+    "description": "5-second (120 frames at 24fps) heavy grounded breathing cycle with deep chest rise and minimal sway.",
+    "tags": [
+      "idle",
+      "breathe",
+      "heavy",
+      "5s"
+    ],
+    "params": {
+      "breath_cycle_frames": 72,
+      "chest_pitch_deg": 2.4,
+      "shoulder_lift_deg": 1.8,
+      "head_pitch_deg": 0.9,
+      "head_yaw_deg": 1.2,
+      "sway_m": 0.003
+    }
+  },
+  "jump_heavy_stomp": {
+    "generator": "jump",
+    "base": "jump_hop_standard",
+    "description": "Heavy low-altitude two-foot armored stomp-hop with deep crouch and impact landing.",
+    "tags": [
+      "locomotion",
+      "jump",
+      "heavy",
+      "cloth_qa"
+    ],
+    "params": {
+      "frames": 36,
+      "hold_frames": 6,
+      "takeoff_frame": 11,
+      "landing_frame": 25,
+      "height_m": 0.14,
+      "arm_spread_deg": 6.0,
+      "extra_landing_clearance_deg": 8.0,
+      "crouch_pitch_deg": 9.0,
+      "landing_pitch_deg": 10.0,
+      "landing_drop_m": 0.05,
+      "finger_curl": 0.70,
+      "thumb_oppose": 0.58
     }
   },
   "jump_hop_standard": {
@@ -165,6 +259,42 @@
       "bounce_m": 0.0,
       "pelvis_yaw_deg": 2.6,
       "chest_yaw_deg": -2.6
+    }
+  },
+  "walk_heavy_stomp_5s": {
+    "generator": "gait",
+    "base": null,
+    "description": "5-second (120 frames at 24fps) heavy armored stomping walk with deep weight shift, hip/shoulder roll, and sharp footfall impact drop.",
+    "tags": [
+      "locomotion",
+      "walk",
+      "heavy",
+      "stomp",
+      "5s"
+    ],
+    "params": {
+      "frames": 120,
+      "cycle_frames": 36,
+      "speed": 0.021,
+      "sway_m": 0.032,
+      "hip_swing_deg": 34.0,
+      "knee_lift_deg": 64.0,
+      "lower_spine_pitch_deg": 3.5,
+      "chest_pitch_deg": 5.5,
+      "head_pitch_deg": -3.0,
+      "arm_lift_deg": 10.5,
+      "arm_ramp_deg": 3.0,
+      "arm_swing_deg": 16.0,
+      "elbow_flex_deg": 24.0,
+      "finger_curl": 0.55,
+      "bounce_m": 0.0,
+      "pelvis_yaw_deg": 8.0,
+      "chest_yaw_deg": -9.0,
+      "stomp_drop_m": 0.065,
+      "pelvis_roll_deg": 6.5,
+      "chest_roll_deg": -5.5,
+      "knee_base_deg": 12.0,
+      "stomp_sharpness": 1.45
     }
   }
 }
