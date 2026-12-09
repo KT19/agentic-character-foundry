@@ -16,7 +16,7 @@ def smootherstep(t: float) -> float:
     return t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
 
 
-def ramped_travel(offset: int, frames: int, speed: float, ramp: int = 10) -> float:
+def ramped_travel(offset: float, frames: int, speed: float, ramp: int = 10) -> float:
     """Integrate symmetric acceleration and braking at a zero-based frame offset."""
     if not 0 <= offset < frames or ramp < 0:
         raise ValueError("Travel requires an in-range frame offset and a nonnegative ramp.")

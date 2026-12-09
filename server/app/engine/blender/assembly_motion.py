@@ -97,6 +97,7 @@ def reach_hand(
     soft_reach_m: float = 0.0,
     min_elbow_bend_deg: float = 0.0,
     forearm_twist_share: float = 0.60,
+    stabilize_grip: bool = False,
     max_wrist_bend_deg: float | None = None,
 ) -> None:
     """Solve the wrist with fixed arm lengths, then align the hand's grip axis to the shaft."""
@@ -159,6 +160,16 @@ def reach_hand(
     twist.rotation_euler = (0.0, 0.0, 0.0)
     bpy.context.view_layer.update()
     world_forward = fore_axis - shaft * fore_axis.dot(shaft)
+    perp_len = world_forward.length / max(1e-6, fore_axis.length)
+    fallback_fwd = shaft.cross(dorsal)
+    if stabilize_grip and fallback_fwd.length > 1e-5:
+        fallback_fwd.normalize()
+        if world_forward.length > 1e-5 and world_forward.dot(fallback_fwd) < 0.0:
+            fallback_fwd = -fallback_fwd
+        if perp_len < 0.35:
+            blend_fb = max(0.0, min(1.0, (0.35 - perp_len) / 0.25))
+            base_fwd = world_forward.normalized() if world_forward.length > 1e-5 else fallback_fwd
+            world_forward = base_fwd.lerp(fallback_fwd, blend_fb)
     if world_forward.length < 1e-5:
         world_forward = shaft.cross(dorsal)
     local_forward.normalize()
@@ -176,6 +187,8 @@ def reach_hand(
                 angle -= math.tau
             elif angle < -math.pi:
                 angle += math.tau
+            if stabilize_grip:
+                angle = max(-math.radians(95.0), min(math.radians(95.0), angle))
             twist.rotation_euler = (0.0, angle * forearm_twist_share, 0.0)
             bpy.context.view_layer.update()
     _orient_bone(hand, target_hand_q)

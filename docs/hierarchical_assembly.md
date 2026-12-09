@@ -67,6 +67,7 @@ Build outputs are written to `scratch/exports/modeling/assemblies/<build_id>/`:
 | --- | --- |
 | `contacts`, `surface_quality` | Registered mesh-pair intersections, cloth self-intersections, pre-correction intersections, max displacement, and `moving_cloth_colliders` |
 | `grips`, `arm_diagnostics` | Palm/finger-to-shaft clearance during hold ranges, out-of-grip intersections, wrist twist and joint bend angles |
+| `grounded_ankle_step_mm` | Peak horizontal ankle displacement in consecutive frames where both sole samples for that foot are within 2 mm of the ground |
 | `foot_trace`, `jump_trace` | Foot sole height, horizontal ankle travel, pelvis height, takeoff and landing frames |
 | `secondary_motion` | Hair bone swing angles, tether slack and length error, ornament swing rotation, cloth bending |
 

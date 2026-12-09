@@ -62,6 +62,40 @@ def world_points(obj: bpy.types.Object) -> list[Vector]:
     return [evaluated.matrix_world @ vertex.co for vertex in evaluated.data.vertices]
 
 
+def planted_gait(directory: Path) -> None:
+    from app.engine.blender.locomotion import GaitProfile, place_gait_feet, sample_gait
+    from app.engine.blender.parametric_body.deform import apply_body_parameters
+    from app.engine.blender.parametric_body.rig import build_rig_for_body, reset_pose
+    from app.engine.blender.parametric_body.template_mesh import build_base_body_mesh
+
+    body, _ = build_base_body_mesh(name="Body", subdiv_levels=0)
+    joints = apply_body_parameters(body, [v.co.copy() for v in body.data.vertices], {})
+    rig, _ = build_rig_for_body(body, joints)
+    gait = GaitProfile(frames=33, cycle_frames=16, speed=0.018, sway_m=0.015,
+                       hip_swing_deg=22, knee_lift_deg=35, lower_spine_pitch_deg=3,
+                       chest_pitch_deg=4, head_pitch_deg=-2, arm_lift_deg=8, arm_ramp_deg=3,
+                       arm_swing_deg=15, elbow_flex_deg=15, finger_curl=0.4, bounce_m=0)
+    origin = Vector((0, -0.3, 0))
+    pelvis = rig.pose.bones["pelvis"]
+    for frame in range(1, gait.frames + 1):
+        reset_pose(rig)
+        lift, travel, lateral = sample_gait(rig, frame, profile=gait, arm_rest_deg=-14)
+        pelvis.location = pelvis.bone.matrix_local.to_3x3().inverted() @ (origin + Vector((lateral, -travel, lift)))
+        bpy.context.view_layer.update()
+        place_gait_feet(rig, frame, origin, profile=gait, step_height_m=0.08)
+        bpy.context.view_layer.update()
+        feet = {side: rig.pose.bones[f"foot.{side}"] for side in ("L", "R")}
+        if frame <= 9:
+            stance = feet["L"]
+            assert (stance.head - stance.bone.head_local - origin).length < 0.0001
+        if frame == 5:
+            assert abs(feet["R"].head.z - feet["R"].bone.head_local.z - 0.042) < 0.0001
+        if frame == gait.frames:
+            for foot in feet.values():
+                target = foot.bone.head_local + origin + Vector((0, -travel, 0))
+                assert (foot.head - target).length < 0.0001
+
+
 def export_round_trip(directory: Path) -> None:
     rig = make_rig()
     rig.location.x = .2
@@ -568,7 +602,7 @@ def head_profile(directory: Path) -> None:
 if __name__ == "__main__":
     case, temporary = sys.argv[-2:]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    cases = {"export_round_trip": export_round_trip, "bake_hanging_panel": hanging_panel,
+    cases = {"planted_gait": planted_gait, "export_round_trip": export_round_trip, "bake_hanging_panel": hanging_panel,
              "attachments": attachments, "attachment_contact": attachment_contact,
              "flexible_tether": flexible_tether, "moving_cloth_collider": moving_cloth_collider, "inspection": inspection,
              "grip_inspection": grip_inspection, "head_profile": head_profile, "quiet_fringe": quiet_fringe}
